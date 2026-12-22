@@ -1,0 +1,14 @@
+# 构建产物与分发物（不进仓库）
+dist/
+*.zip
+
+# 内部资料（不公开）
+docs/
+
+# 内部侦察工具（不公开）
+src/probe/
+
+# 系统与依赖
+.DS_Store
+node_modules/
+*.log

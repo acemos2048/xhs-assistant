@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>小红书私人助理</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="me">
+        <img id="avatar" class="avatar" alt="" />
+        <div class="who">
+          <div id="nick" class="nick">未连接</div>
+          <div id="redid" class="redid">请先打开小红书并登录</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnMoreTools" class="btn ghost" title="更多小红书工具">更多工具</button>
+        <button id="btnScanOpen" class="btn ghost">群消息管理</button>
+        <button id="btnSync" class="btn primary">同步账户信息</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="nFollowing">-</b><span>我的关注</span></div>
+        <div class="stat"><b id="nFans">-</b><span>我的粉丝</span></div>
+        <div class="stat"><b id="nStale">-</b><span>无效粉丝</span></div>
+      </div>
+
+      <div id="progress" class="progress"></div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="all">我的关注<i id="cAll">0</i></button>
+      <button class="tab" data-tab="fans">我的粉丝<i id="cFans">0</i></button>
+      <button class="tab" data-tab="stale">无效粉丝<i id="cStale">0</i></button>
+    </nav>
+
+    <div class="searchbar">
+      <input id="search" type="search" placeholder="搜索昵称…" />
+      <label id="lblNotFollowingMe" class="chk-inline" hidden><input type="checkbox" id="chkNotFollowingMe" /> 没关注我</label>
+      <button id="btnExport" class="btn ghost">导出</button>
+    </div>
+
+    <main id="list" class="list"></main>
+
+    <footer class="foot">
+      <span id="lastSync">尚未同步</span>
+      <a id="linkIgnored" hidden>已忽略 <b id="nIgnored">0</b> 人 · 恢复</a>
+    </footer>
+
+    <!-- 扫描设置：全屏抽屉，不占用列表空间 -->
+    <div id="drawer" class="drawer" hidden>
+      <div class="drawer-head">
+        <button id="btnDrawerClose" class="btn ghost">关闭</button>
+        <span class="drawer-title">群消息管理</span>
+      </div>
+
+      <!-- 第一步：扫描设置 -->
+      <div id="scanSetupView" class="view">
+        <div class="drawer-body">
+          <div class="line">
+            <button id="btnLoadGroups" class="btn ghost">加载我的群</button>
+            <button id="btnSelectAll" class="btn ghost">全选 / 全不选</button>
+            <span id="groupHint" class="hint">未加载</span>
+          </div>
+
+          <div id="groupList" class="grouplist tall"></div>
+
+          <div class="line">
+            <span class="hint">只看最近</span>
+            <select id="selStart">
+              <option value="0">不限（全部历史）</option>
+              <option value="30" selected>半小时前</option>
+              <option value="60">1 小时前</option>
+              <option value="120">2 小时前</option>
+              <option value="300">5 小时前</option>
+              <option value="1440">24 小时前</option>
+            </select>
+            <span class="hint">之后的消息</span>
+          </div>
+
+          <div class="line">
+            <span class="hint">每群条数</span>
+            <select id="selLimit">
+              <option value="200">最近 200 条</option>
+              <option value="500" selected>最近 500 条</option>
+              <option value="1000">最近 1000 条</option>
+              <option value="2000">最近 2000 条</option>
+              <option value="0">不限（谨慎，耗时且易触发风控）</option>
+            </select>
+          </div>
+
+          <div class="line">
+            <span class="hint">关键词</span>
+            <input id="inputKeywords" class="kw" type="text" placeholder="留空 = 不限关键词，所有发过消息的人都列出" />
+          </div>
+
+          <div class="line">
+            <span class="hint">人群</span>
+            <select id="selAudience">
+              <option value="all" selected>全部</option>
+              <option value="fans">我的粉丝</option>
+              <option value="nonfan">非粉丝</option>
+            </select>
+          </div>
+
+          <div id="scanProgress" class="progress"></div>
+        </div>
+
+        <div class="drawer-foot">
+          <div class="line" style="margin: 0">
+            <button id="btnViewResult" class="btn ghost" hidden>查看上次结果</button>
+            <button id="btnScan" class="btn primary" style="flex: 1">筛选消息</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二步：扫描结果 -->
+      <div id="scanResultView" class="view" hidden>
+        <div class="drawer-body">
+          <div id="scanSummary" class="scan-summary"></div>
+          <div id="scanHistory" class="scan-history"></div>
+          <div id="scanResultList" class="scan-result-list"></div>
+        </div>
+
+        <div class="drawer-foot">
+          <div class="line" style="margin: 0">
+            <button id="btnRescan" class="btn ghost">重新扫描</button>
+            <button id="btnDeleteScan" class="btn ghost">删除此结果</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="../lib/messages.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>
